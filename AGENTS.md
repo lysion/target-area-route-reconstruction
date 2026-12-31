@@ -1,10 +1,12 @@
 # Working rules
 
-Read README.md and ROADMAP.md first. Maintain one active development trunk; use short-lived changes and close/delete completed branches.
+Read README.md and ROADMAP.md first. The project selects specialty training segments and route combinations from personal historical trail-running records, prioritizing Changsha's Yuelu area and nearby observed connections.
 
-- Prioritize practical training analysis using actual personal evidence, small local scripts and private tables/maps. No speculative infrastructure.
-- Keep raw inputs immutable and original ordered lineage, direction, metric provenance and uncertainty intact. Never invent paths, telemetry, surface or access conditions.
-- Do not commit private activity records, coordinates, IDs, health telemetry, manifests, backups, maps or route exports. Keep them outside Git.
-- Respect the current [domain rules](docs/domain-model.md), [core rules](docs/core-rules.md), schemas, existing independent verifiers and regression gates. Change contracts explicitly, not to make tests pass.
-- Document only current usage, contracts, limitations and next deliverables. Use commit/PR history for development records; do not create progress, review or milestone-closeout documents.
-- Distinguish planned, implemented and verified results. No unsupported coverage, release or training-efficacy claims.
+- Start with all accessible history; inventory data availability before analysis. Measure useful private research outputs, not infrastructure or milestone counts.
+- Keep the active development baseline on main; use short-lived changes only when needed and close/delete completed branches.
+- Reuse the existing evidence core; prefer small local scripts, private tables and maps. Do not build services, databases, generic adapters or UI without a demonstrated research need.
+- Preserve immutable raw evidence, activity identity, ordered lineage, travel direction, repeated passages, metric provenance and uncertainty. Never infer connectivity across gaps, fabricate telemetry, or claim terrain, technical difficulty or access without separate evidence.
+- Judge segments against specific training goals; explain sample size, missing metrics, effort context and limitations. Do not label an unverified route as runnable.
+- Never commit real activity records, coordinates, IDs, health telemetry, inventories, backups, personal maps or route exports. Keep them outside Git.
+- Respect the [domain model](docs/domain-model.md), [core rules](docs/core-rules.md), schemas and independent verification/regression gates. Change contracts explicitly, not to make tests pass.
+- Document current usage, contracts, limitations and next deliverables only. Use Git history for development records. Distinguish planned, implemented and verified results.
