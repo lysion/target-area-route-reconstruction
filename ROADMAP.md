@@ -1,16 +1,36 @@
-# Research plan
+# 研究计划
 
-Goal: identify and combine evidence-backed personal trail-running segments. Deliver useful local results before extending infrastructure.
+目标：基于历史越野跑记录，筛选专项训练路段与路线组合。优先长沙岳麓区及相邻训练区域，先完成真实数据分析，再根据需要补充代码。
 
-Architecture: private activity list and FIT/GPX → single-track evidence core → private segment/route tables and maps.
+## 1. 数据清点与样本
 
-| Step | Deliverable | Required checks |
-|---|---|---|
-| 1 · Inventory | Reconcile the activity list with local archives; identify available years, missing sources and a representative pilot. The file inventory command exists; personal data coverage is not verified. | Distinguish file duplicates, activities and passes; record parse/quality status and GPS, time, elevation, heart-rate and cadence coverage (unknown when unsupported). Screen actual area intersection; preserve nearby connections and partial records. |
-| 2 · Segment atlas | Reconstruct a familiar subregion before wider coverage. Produce directed segment records, coordinates, distance, ascent/descent, signed grade profile, dates/passage counts and source intervals. | Inspect offset, parallel paths, crossings, gaps, opposite/repeated passes, elevation noise and missing values. Surface, technical difficulty, current access and safety need separate evidence. |
-| 3 · Training routes | Compare valid repeated passes and produce 2–3 practical routes for contrasting goals: sustained climbs, repeats, mountain endurance or descent practice. | Trace metrics; report sample sizes, effort/fatigue context and uncertainty. Check connectivity, direction, distance/gain/time, repetition and export; field-check novel combinations. |
-| 4 · Race comparison and updates | Compare verified routes to target race terrain and refresh from new activities after the pilot is useful. | Compare climb length/grade, ascent density, descents, transitions and fatigue; report mismatches; reimport idempotently, preserve originals and versions, recompute affected results. |
+整理全部可获取的历史越野跑活动及 FIT/GPX 原始文件，核实时间覆盖、缺失记录、文件重复与活动去重依据。按实际轨迹而非活动名称和行政边界判断区域覆盖，登记 GPS、时间、海拔、心率、步频等字段可用性及解析质量。先选岳麓区具有重复通过记录的熟悉区域试验。
 
-Only step 1's local file-listing entry point is implemented. Do not claim real activity coverage, completed segments or training routes until evidence is processed and checked.
+验收：私有活动清单、覆盖统计及可追溯的试验样本；无法取得的记录明确标记。
 
-Reuse the [existing evidence core](docs/v0.1-support-boundaries.md); before larger batches, evaluate sparse/timer handling, strict JSON admission and resource limits against the actual workload. Preserve independent verification, regression coverage and immutable source lineage. No inferred paths, missing telemetry, or observed boundary timestamps. Keep private data outside Git. Do not build standalone services, databases, generalized adapters, UI or skill packaging until a concrete research need establishes their value.
+## 2. 专项路段识别
+
+利用连续轨迹识别重复跑过的同向路段，保留逆向、重复环线及不连续记录的区别。生成路段距离、累计爬升和下降、坡度分布、通过次数、日期、有效样本数、原始记录引用和质量标记。对高程噪声、平行道路、交叉、轨迹漂移和间断设置复核。
+
+验收：具有真实记录支持的私有路段表和地图；每个路段可回溯到实际轨迹，表面与技术难度没有独立证据时标为待核实。
+
+## 3. 专项筛选与路线组合
+
+按持续爬坡、短坡重复、技术下坡、起伏耐力、赛事地形适应等用途分别筛选。结合爬升密度、坡度、持续长度、实际通过表现与可用训练时间评价，不设置脱离训练目的的综合排名。记录休息、天气、疲劳等已知影响因素，样本不足时不作能力变化结论。
+
+将已获得连通证据的路段组合成可执行路线，比较距离、爬升、下降、预计时长、往返或环线、重复次数、各专项路段占比及起终点便利性。新增组合若存在未验证连接或当前通行疑问，必须独立标记并实地核实。
+
+验收：优先输出2—3条有明确不同训练用途的私有路线及专项路段清单，每条说明适合的训练课、证据、局限和替代选项。
+
+## 4. 赛事适配与增量更新
+
+在路段库具备稳定成果后，比较目标赛事的爬坡长度、坡度、爬升密度、下坡及地形转换，选择相近的本地组合并注明差异。新增活动按原始证据增量更新，保留来源及分析版本，避免重复计数。
+
+验收：本地训练路线与目标赛事的对照，以及可重复运行的更新流程。
+
+## 实施边界
+
+- 当前仅已有单轨迹证据核心与文件清单入口；真实个人历史数据覆盖、路段和路线成果尚未验证。
+- 优先复用[现有证据核心](docs/v0.1-support-boundaries.md)，采用小型本地脚本和私有表格、地图。规模扩大前按实际负载验证资源限制、稀疏轨迹、严格 JSON 准入及回归测试。
+- 不提前建设服务、数据库、通用平台或前端。仅在真实分析需求出现后调整架构。
+- 保护原始证据、方向、指标来源与不确定性；禁止虚构路径或遥测。全部个人数据与成果留在公开仓库之外。
