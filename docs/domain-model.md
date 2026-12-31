@@ -577,7 +577,7 @@ Current evidence rejects the following shortcuts:
 
 Milestone 0 is complete.
 
-The final contract freeze review is recorded in `docs/contract-freeze-review.md`; ADR-0010 freezes this v0.1 domain contract.
+The final contract freeze review is recorded in [historical contract-freeze-review.md](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/contract-freeze-review.md); ADR-0010 freezes this v0.1 domain contract.
 
 Milestone 1 may define machine-readable schemas and fixtures, but representation choices must preserve the semantics in this document.
 
