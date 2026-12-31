@@ -1,6 +1,6 @@
 # Track Metric Overlays
 
-**Implementation status (updated 2026-10-09):** First derived per-original-edge speed/pace display was delivered in historical M2F PR #13, but independent Codex found a lost numerical-screening uncertainty. Reviewed [PR #18](https://github.com/lysion/target-area-route-reconstruction/pull/18) and [fresh M2 re-exit](milestone2-codex-reexit-review.md) accept the corrected `temporal-overlay/0.1.1` per-original-edge screening/result and proportional clip-time labels. This remains a nonpersistent display, not observed velocity, true crossing time or implicit quality threshold. Proposed metric types below are only design notes.
+**Implementation status (updated 2026-10-09):** First derived per-original-edge speed/pace display was delivered in historical M2F PR #13, but independent Codex found a lost numerical-screening uncertainty. Reviewed [PR #18](https://github.com/lysion/target-area-route-reconstruction/pull/18) and [fresh M2 re-exit](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/milestone2-codex-reexit-review.md) accept the corrected `temporal-overlay/0.1.1` per-original-edge screening/result and proportional clip-time labels. This remains a nonpersistent display, not observed velocity, true crossing time or implicit quality threshold. Proposed metric types below are only design notes.
 
 This note records a planned extension to the deterministic core: visually encoding track metrics such as speed or pace along the route.
 
