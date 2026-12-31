@@ -1,6 +1,6 @@
 # Normalized evidence and usable geometry
 
-This is the deterministic hand-off contract for Milestone 2, established during M1 remediation. It does not add a core entity or change ADR-0004/0005/0007 ownership. Production quality algorithms are not implemented in M1.
+The local evidence core uses an explicit immutable supporting quality result. It does not add a core entity or change the relation, segment or completeness rules.
 
 ## Evidence remains immutable
 
@@ -10,7 +10,7 @@ A FIT Record lacking a valid position cannot become a positioned canonical obser
 
 ## Minimum supporting value type
 
-M2 should use an immutable `QualityProjection` result with these typed fields, supplied explicitly to assessment rather than hidden in entity extensions:
+Use an immutable `QualityProjection` result with these typed fields, supplied explicitly to assessment rather than hidden in entity extensions:
 
 | Field | Required meaning |
 |---|---|
@@ -21,7 +21,7 @@ M2 should use an immutable `QualityProjection` result with these typed fields, s
 | `gaps` | Adjacent-part endpoint pairs or excluded same-part ranges, provenance, and unresolved constraints |
 | `gap_constraints` (optional) | Independently justified admissible spatial bounds, with proof method/version/parameters and referenced evidence; absence means unbounded |
 
-This is a result/value type, not a seventh identity-bearing entity: it owns no Activity or raw evidence and its indices are always those of its parent revision. Persistence, IDs, adapter quotas and reconciliation do not belong in this interface. M2 must define its serialization and implement its verifier alongside the first quality algorithm; none of the six core schemas needs to be redesigned to carry it.
+This is a result/value type, not a seventh identity-bearing entity: it owns no Activity or raw evidence and its indices are always those of its parent revision. Persistence, IDs, adapter quotas and reconciliation do not belong in this interface. Its supporting serialization and verifier do not require redesign of the six core schemas.
 
 For identical inputs, version and parameters, every decision and interval is deterministic. A verifier must reject out-of-bounds, overlapping or cross-part usable intervals and gaps with unsupported proofs. Every original candidate edge is accounted for as usable or excluded. Zero-distance edges remain auditable observations. Rejected edges create usable-geometry breaks; adjacent retained points must never be joined across a rejection. Neither usable geometry nor TrackPosition is expressed against a compacted observation array.
 
@@ -33,11 +33,11 @@ Derive reliable positive-length inside and outside facts first. Both facts force
 
 For a gap with a verified admissible bound disjoint from TargetArea, target coverage may remain complete. For a bound entirely covered by TargetArea, relation may remain `inside` while the route through that bound is unreconstructed and coverage is incomplete. Merely observing two endpoints inside a local polygon establishes neither bound. A prose relevance statement or submitted relation is not such a proof. Any physically motivated bound must state its independent assumptions; a speed cap cannot silently be inferred from observed speed.
 
-The existing CoverageUncertainty schema identifies affected range, relevance and provenance. It does **not** encode a mechanically verifiable spatial bound. This is a real limitation of the current fixture interface, not a new domain restriction. General local-area `inside + incomplete` and target-irrelevant-gap `outside + complete` require the supporting result above in M2.
+The existing CoverageUncertainty schema identifies affected range, relevance and provenance. It does **not** encode a mechanically verifiable spatial bound. General local-area `inside + incomplete` and target-irrelevant-gap `outside + complete` require independently verified supporting bounds.
 
-M1 contains a noncircular `inside + incomplete` witness: `audit-inside_incomplete_world`. Its TargetArea covers the entire canonical CRS84 coordinate domain, so an unobserved route cannot leave the target, yet the exact geometry remains unknown. M1's fixture oracle assumes all supplied observation edges are reliable; it never treats arbitrary CanonicalTrack data as already quality-approved production input. It fails closed with `COVERAGE_COMPLETENESS_UNPROVEN` on multi-part complete claims because this interface supplies no gap proof. That is an oracle capability limit. ADR-0007's target-relative completeness remains unchanged; **M2 must not copy that guard as a universal domain rule**.
+The fixture `audit-inside_incomplete_world` is a noncircular witness: the target covers the entire canonical CRS84 domain, so a gap cannot leave it, while its exact geometry remains unknown. The fixture oracle assumes supplied observation edges are reliable and rejects multi-part completeness without proof (`COVERAGE_COMPLETENESS_UNPROVEN`). This is an oracle capability limit, not a universal domain rule.
 
-## M2 implementation acceptance tests
+## Verification requirements
 
 - Reject an interior GPS jump without deleting its observations; preserve exact TrackPosition indices and record why adjacent edges are excluded.
 - Reproduce the same result and diagnostic ordering for identical evidence and parameters.
@@ -46,10 +46,4 @@ M1 contains a noncircular `inside + incomplete` witness: `audit-inside_incomplet
 - Reject the same assertions with missing, stale or unsupported bound evidence. Test partial evidence before declarations.
 - Keep speed unavailable across missing/non-increasing timestamps or quality breaks while preserving spatial evidence.
 
-These are M2 algorithm acceptance tests, not claims of implemented M1 runtime behavior. The six metric input fixtures and raw sentinel/segmentation fixtures supply the evidence shapes now.
-
-## Checkpoint ownership and current implementation
-
-Under the current ROADMAP, M2B implements the supporting quality values, explicit gaps and verifier; M2C consumes those verified values for target-relative conclusions. The local-target relation/completeness acceptance tests above belong to M2C and require an independently supported local-bound method before such claims are made. They do not authorize M2B to infer a route or a local bound.
-
-**Current state:** M2B–M2D are implemented; M2 was accepted with limitations after the numerical and snapshot-codec corrections. See [current support and verification boundaries](v0.1-support-boundaries.md) and the [historical final audit](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/milestone2-final-exit-audit.md). Quality/spatial algorithms are 0.1.3. The useful local-gap-bound proof remains unsupported; timer events/sparse samples do not establish route continuity and no unknown path is inferred. M3 persistence is parked and unmerged. The M1 handoff and conditional tests above describe the frozen interface, not new implementation claims.
+Only the CRS84-domain constraint is currently supported. Useful local bounds require independently verified evidence before the conditional tests can be claimed as implemented. Quality and spatial algorithms are 0.1.3. See [current support boundaries](v0.1-support-boundaries.md).

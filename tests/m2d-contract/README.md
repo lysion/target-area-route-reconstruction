@@ -1,11 +1,11 @@
-# M2D open-ended uncertainty reproducer
+# Open-ended uncertainty contract fixtures
 
-These are synthetic **contract probes**, not accepted M2D output or additions to the M1 linked-scenario manifest.
+Synthetic regression controls for real leading/trailing gaps and bounded uncertainty.
 
-- `leading-gap.gpx`: empty source segment, then two outside positioned observations.
-- `trailing-gap.gpx`: two outside positioned observations, then an empty source segment.
-- `bounded-gap-control.gpx`: two nonempty outside parts; both real gap neighbors exist.
-- `target-area.json`: valid local rectangle; the observed edges are outside it.
+- `leading-gap.gpx`: empty segment followed by two outside positioned observations.
+- `trailing-gap.gpx`: two outside positioned observations followed by an empty segment.
+- `bounded-gap-control.gpx`: two nonempty outside parts with both real gap neighbors.
+- `target-area.json`: valid local rectangle with observed edges outside.
 
 Run:
 
@@ -13,8 +13,6 @@ Run:
 python -m unittest discover -s tests -p 'test_m2d_contract.py' -v
 ```
 
-Each case goes through actual M2A ingestion, M2B producer/verifier and M2C producer/verifier. Leading/trailing cases legitimately produce assessable `unknown + incomplete` with a missing gap endpoint. Test-only candidate assessments faithfully retain that endpoint; the frozen SpatialAssessment schema rejects exactly its `type`. Omitting the endpoint fails `required`. The bounded control passes.
+The tests pass through actual ingestion, quality and spatial proof/verification. An assessable `unknown + incomplete` leading or trailing gap requires the absent endpoint to be explicit null, not omitted or replaced with a sentinel or duplicate known endpoint. Bounded controls retain both positions. FIT prefix/suffix controls exercise the same rule. Both-null, extra fields, dropped uncertainty and out-of-parent positions are rejected. Standalone schema/semantic checks alone cannot prove gap provenance; assembly verification must compare the exact supporting proof.
 
-The tests also reproduce FIT missing-position prefix/suffix cases using the existing synthetic generator; reject dropping uncertainty and out-of-parent sentinels; and expose the false-green duplicate-known-endpoint workaround. No production assembler, new interpretation of point ranges, or accepted entity fixture is introduced. A passing test means the blocker was reproduced for the documented reason, not that M2D is implemented.
-
-See [Proposed ADR-0011](../../docs/decisions/0011-open-ended-coverage-uncertainty.md) and [the M2D blocker record](../../docs/milestone2d-target-segments.md).
+See [current core rules](../../docs/core-rules.md) and [schema conventions](../../docs/schema-conventions.md).

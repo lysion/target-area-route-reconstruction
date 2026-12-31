@@ -1,6 +1,6 @@
 # Schemas
 
-Milestone 1 encodes the frozen v0.1 domain contract into machine-verifiable JSON Schemas and reproducible fixtures.
+This directory encodes the v0.1 domain contract into machine-verifiable JSON Schemas and reproducible fixtures.
 
 ## Dialect
 
@@ -14,7 +14,7 @@ Shared reusable definitions are in:
 
 - `common.schema.json`
 
-## Planned core entity schemas
+## Core entity schemas
 
 - `activity.schema.json`
 - `track-source.schema.json`
@@ -41,7 +41,7 @@ These are intentionally small contract probes rather than additional domain enti
 
 ## Executable schema validation
 
-The repository now includes a formal Draft 2020-12 fixture runner:
+Run a formal Draft 2020-12 fixture runner:
 
 ```bash
 python -m pip install -r requirements-dev.txt
@@ -113,17 +113,17 @@ Exit codes mirror the schema runner:
 
 The CI workflow runs Layer A first and this independent Layer B runner second.
 
-Milestone 1 representation completeness is checked separately with:
+Representation coverage is checked separately with:
 
 ```bash
 python scripts/validate_edge_case_coverage.py
 ```
 
-That runner verifies that EC-01 through EC-29 are all mapped exactly once to registered fixtures, linked semantic scenarios, or explicit non-file contract cases. Non-file cases must retain assertion, execution owner/milestone, future test shape and reason. Duplicate/malformed entries and negative references to positive cases fail.
+That runner verifies that EC-01 through EC-29 are all mapped exactly once to registered fixtures, linked semantic scenarios, or explicit non-file contract cases. Non-file cases must retain assertion, execution owner, test shape and reason. Duplicate/malformed entries and negative references to positive cases fail.
 
 ## Raw parser-input fixture baseline
 
-Milestone 1 also includes a privacy-safe raw FIT/GPX baseline under `../tests/source-fixtures/`.
+Privacy-safe raw FIT/GPX fixtures are under `../tests/source-fixtures/`.
 
 It contains:
 
@@ -142,13 +142,13 @@ The baseline is described by `../tests/source-fixtures/manifest.json` and valida
 python scripts/validate_source_fixture_baseline.py
 ```
 
-The validator checks hashes, local official GPX 1.1 XSD conformance using pinned lxml, FIT framing/header and file CRC/fields using both the fixture reader and pinned fitdecode, and declared FIT/GPX equivalence. Original minimal FIT streams are labeled separately from the complete Activity. Production parsing remains Milestone 2 work.
+The validator checks hashes, local official GPX 1.1 XSD conformance using pinned lxml, FIT framing/header and file CRC/fields using both the fixture reader and pinned fitdecode, and declared FIT/GPX equivalence. Original minimal FIT streams are labeled separately from the complete Activity. The local parser has separate production regression tests.
 
 ## Validation layers
 
 A valid JSON Schema instance is not automatically a semantically valid route-reconstruction object.
 
-Milestone 1/2 distinguishes:
+Validation distinguishes:
 
 1. JSON Schema validation — types, required fields, enums, numeric bounds, closed-object rules;
 2. semantic validation — geometry topology, cross-object references, lineage bounds, relation/completeness invariants;
@@ -164,11 +164,11 @@ Milestone 1/2 distinguishes:
 - Do not change frozen domain semantics to make schema composition easier.
 - A domain-semantic conflict requires a new/superseding ADR.
 
-## Current status
+## Entity representation
 
-Shared schema conventions and `common.schema.json` are complete.
+Use the shared schema conventions and `common.schema.json`.
 
-Implemented core schemas:
+Core schemas:
 
 - `activity.schema.json`
 - `track-source.schema.json`
@@ -210,7 +210,7 @@ The schema freezes:
 
 TrackSource does not contain parse status or CanonicalTrack output. A durably preserved source can remain a valid TrackSource even when parsing later fails.
 
-A remote URL/locator alone does not establish durable acquisition; durable lifecycle enforcement remains Milestone 3/5 runtime behavior.
+A remote URL/locator alone does not establish durable acquisition; durable lifecycle enforcement is not provided by the local core.
 
 ### CanonicalTrack representation
 
@@ -277,21 +277,11 @@ The schema freezes:
 
 Positive length, parent-position bounds, geometry/lineage regeneration, and ordering consistency are semantic validation requirements rather than JSON Schema-only checks.
 
-### Core schema set complete
-
-All six frozen v0.1 core entity schemas are now present.
-
-The schema and semantic runners are executable. The full EC-01 through EC-29 representation map is now complete.
+### Coverage verification
 
 Current coverage artifacts:
 
 - `../tests/edge-case-coverage.json` — machine-readable 29/29 mapping;
 - `../tests/nonfile-contract-cases.json` — explicit lifecycle/runtime test contracts;
-- [historical milestone1-edge-case-coverage.md](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/milestone1-edge-case-coverage.md) — human-readable complete mapping;
-- [historical milestone1-linked-scenario-coverage.md](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/milestone1-linked-scenario-coverage.md) — linked spatial scenario details.
 
-Current registered set: 260 schema fixtures, 39 linked semantic scenarios (including 23 adversarial/control scenarios), 13 non-file contract cases, and 6 coverage-map negative cross-object registrations. Fifteen schema fixtures independently exercise common definitions, including exact lowercase 64-character SHA-256 digests. Six metric inputs retain the M1 optional-capability commitment.
-
-There are 56 local/linked semantic expectations and 12 raw files in two FIT/GPX equivalence groups. Entity fixture counts include shared-shaped scenario components and are not independent behavioral coverage counts. Conventional unit/integration and mutation tests run with `python -m unittest discover -s tests -p 'test_*.py'`.
-
-The previous PASS was invalidated by the adversarial audit. Current milestone status and final results are governed by [ROADMAP](../ROADMAP.md) and [the fresh re-exit review](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/milestone1-re-exit-review.md); historical counts remain in the original reviews.
+Use the registered manifests for current counts; fixture counts are not independent behavioral coverage counts. Conventional unit/integration and mutation tests run with `python -m unittest discover -s tests -p 'test_*.py'`.

@@ -1,6 +1,6 @@
 # Synthetic Raw Source Fixtures
 
-This directory is the Milestone 1 raw parser-input baseline.
+This directory contains synthetic source-format regression fixtures.
 
 All files are synthetic and privacy-safe. No real activity location data is stored here.
 
@@ -9,7 +9,7 @@ All files are synthetic and privacy-safe. No real activity location data is stor
 - `equivalent/basic.gpx`
 - `equivalent/basic.fit`
 
-  Equivalent three-point route with identical UTC timestamps. `basic.fit` is a **minimal FIT message stream** containing FileId and Record, not a complete FIT Activity profile. Milestone 2 parsers must normalize them compatibly within the FIT semicircle coordinate tolerance declared in `manifest.json`.
+  Equivalent three-point route with identical UTC timestamps. `basic.fit` is a **minimal FIT message stream** containing FileId and Record, not a complete FIT Activity profile. Parsers must normalize them compatibly within the FIT semicircle coordinate tolerance declared in `manifest.json`.
 
 - `fit/complete-activity.fit`
 
@@ -47,7 +47,7 @@ All files are synthetic and privacy-safe. No real activity location data is stor
 
 - SHA-256 for every raw fixture;
 - source-level structural expectations;
-- expected Milestone 2 normalization facts;
+- expected normalization facts;
 - the GPX/FIT equivalence contract.
 
 Validate the baseline with:

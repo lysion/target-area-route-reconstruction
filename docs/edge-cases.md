@@ -1,19 +1,13 @@
-# Edge Cases
+# Edge cases
 
-This document is the design-time stress test for the v0.1 domain model.
-
-It exists to answer one question:
-
-> Can the current domain model represent real and failure-prone route-reconstruction scenarios without ad-hoc exceptions?
-
-This is the completed **Milestone 0 design regression artifact**, not an automated test suite. The frozen cases now serve as requirements for Milestone 1 schemas/fixtures and later implementation tests/evals.
+These scenarios define the behavioral requirements for the spatial core and related runtime boundaries. Machine-readable coverage is in `tests/edge-case-coverage.json`. A domain-level PASS does not claim runtime implementation.
 
 ## Status vocabulary
 
-- `PASS` — the current draft model can represent the case without changing the core entity set or violating current invariants.
-- `REVIEW` — the case exposes a decision that must be resolved before the domain contract can be frozen.
+- `PASS` — the domain model can represent the case without changing the core entity set or violating current invariants.
+- `REVIEW` — the case exposes a decision that must be resolved before a contract change can be accepted.
 - `FAIL` — the current model cannot represent the case correctly without a model change.
-- `DEFERRED` — the case is valid but belongs primarily to a later milestone; it is retained here because it constrains future compatibility.
+- `DEFERRED` — the case is valid but belongs to an unimplemented runtime capability but constrains current identity or evidence semantics.
 
 A `PASS` does not mean implementation is complete. It only means the **domain model is expressive enough** for the case.
 
@@ -319,7 +313,7 @@ The minimum valid CanonicalTrack for this project is spatial, not necessarily te
 
 **Resolution**
 
-EP-01 is supported. Deterministic observation order plus usable spatial coordinates are sufficient for the v0.1 spatial core. Timestamps, altitude, distance, and telemetry are optional capabilities. A continuity part must contain enough non-coincident usable positions to produce positive-length line geometry before it can contribute route traversal or TargetSegments.
+Deterministic observation order plus usable spatial coordinates are sufficient for the v0.1 spatial core. Timestamps, altitude, distance, and telemetry are optional capabilities. A continuity part must contain enough non-coincident usable positions to produce positive-length line geometry before it can contribute route traversal or TargetSegments.
 
 **Model impact**
 
@@ -888,7 +882,7 @@ PASS
 
 ---
 
-# Runtime and later-milestone compatibility
+# Runtime compatibility
 
 ### EC-25 — Same raw file is imported twice
 
@@ -900,13 +894,13 @@ The same file is provided repeatedly under the same or different filename.
 
 Persistent runtime should use content identity/hash and provenance to avoid duplicate facts.
 
-**Why retained in Milestone 0**
+**Current constraint**
 
 The future runtime requirement constrains TrackSource identity semantics.
 
 **Deferred boundary**
 
-Primary implementation belongs to **Milestone 3 — Persistent Runtime**, where content hashing, idempotency, and duplicate prevention are introduced.
+File content hashing is supported for local inventory; persistent cross-import idempotency remains unimplemented.
 
 **Status**
 
@@ -924,13 +918,13 @@ A remote system returns a FIT download URL, but the file is never successfully s
 
 The system must not represent the TrackSource as durably available/saved.
 
-**Why retained in Milestone 0**
+**Current constraint**
 
 This constrains TrackSource lifecycle semantics even though remote acquisition is deferred.
 
 **Deferred boundary**
 
-Remote source acquisition belongs to **Milestone 5 — Source Adapter Layer**. Durable saved-state/idempotency semantics are enforced by the persistent runtime introduced in Milestone 3. A returned URL or temporary locator alone is never durable TrackSource availability.
+Remote acquisition and durable saved-state enforcement are not implemented. A returned URL or temporary locator alone is never durable TrackSource availability.
 
 **Status**
 
@@ -977,13 +971,13 @@ A future task objective is network coverage or classification sufficiency, and r
 
 Completion belongs to task/runtime policy, not to Activity, TrackSource, or CanonicalTrack identity.
 
-**Why retained in Milestone 0**
+**Current constraint**
 
 This prevents resource-policy concepts from leaking into the core domain model.
 
 **Deferred boundary**
 
-Objective-aware stopping and constrained acquisition policy belong to **Milestone 6 — Resource-Aware Acquisition**.
+Objective-aware stopping and constrained acquisition are outside the current local evidence core.
 
 **Status**
 
@@ -1036,71 +1030,17 @@ PASS
 
 ---
 
-# Evidence plan mapping
+# Evidence and verification requirements
 
-Edge cases are resolved through [historical evidence-plan.md](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/evidence-plan.md), `docs/domain-model.md`, and the accepted ADRs. Statuses below reflect completed evidence and domain decisions.
+| Cases | Evidence |
+|---|---|
+| EC-07–09 | Minimum usable geometry; real examples preferred |
+| EC-10, EC-21 | Real GPS interruption and continuity |
+| EC-11 | Real GPS outliers, observation and quality separation |
+| EC-04, EC-10, EC-27 | Real FIT/GPX representation |
+| EC-23 | Real and synthetic parent lineage |
+| EC-14, EC-15, EC-20 | Synthetic topology and boundary controls |
+| EC-24 | Review lifecycle and workflow validation |
+| EC-29 | Relation/coverage evidence remains independent |
 
-| Edge case(s) | Evidence question | Evidence mode |
-|---|---|---|
-| EC-07, EC-08, EC-09 | EP-01 — minimum valid CanonicalTrack | REAL PREFERRED |
-| EC-10, EC-21 | EP-02 — GPS interruption / continuity | REAL REQUIRED |
-| EC-11 | EP-03 — GPS outliers / canonical observation semantics | REAL REQUIRED |
-| EC-04, EC-10, EC-27 | EP-04 — FIT vs GPX representation | REAL REQUIRED |
-| EC-23 | EP-05 — TargetSegment lineage | REAL REQUIRED + SYNTHETIC |
-| EC-14 | EP-06 — TargetArea geometry contract | SYNTHETIC SUFFICIENT |
-| EC-15, EC-20 | EP-07 — spatial boundary semantics | SYNTHETIC SUFFICIENT |
-| EC-24 | EP-08 — manual decision lifecycle | DESIGN DECISION + workflow validation |
-
-EC-29 is a cross-cutting consequence of EP-02, EP-05, and EP-07 and is resolved by ADR-0007. It does not require a separate evidence campaign.
-
-EC-02 is resolved by ADR-0008: cross-source identity is explicit and similarity never mutates Activity identity. EC-06 is resolved: TrackSource is not restricted to filesystem files.
-
-Evidence relevant to speed/pace derivation, especially GPS discontinuities and outliers, should be captured during EP-02 and EP-03 and reused later under `docs/track-metric-overlays.md`. This does not change the Milestone 0 core contract.
-
----
-
-# Regression status
-
-A complete Milestone 0 edge-case regression has been run against `docs/domain-model.md` and ADR-0001 through ADR-0009.
-
-Final status:
-
-- `PASS`: 26
-- `REVIEW`: 0
-- `FAIL`: 0
-- `DEFERRED`: 3
-
-The regression identified four wording/contract clarifications, all applied without adding a new core entity:
-
-1. EC-09 — no usable CanonicalTrack means no SpatialAssessment; workflow remains unresolved rather than synthesizing `unknown` or `outside`.
-2. EC-16 — `outside` requires absence of target-relevant unresolved uncertainty.
-3. EC-18 — entry count is derivable and is not a required stored core field.
-4. EC-21 — sparse sampling only blocks interpolation when the quality/continuity layer marks the interval unresolved; absence of intermediate samples alone is not a continuity break.
-
-Every DEFERRED case now has an explicit later-milestone boundary.
-
-See [historical edge-case-regression.md](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/edge-case-regression.md) for the case-by-case audit.
-
-# Promotion path
-
-Cases in this document are expected to evolve as follows:
-
-```text
-Milestone 0
-docs/edge-cases.md
-human-readable design specification
-        ↓
-Milestone 1
-tests/fixtures/ + expected outputs
-machine-readable contract examples
-        ↓
-Milestone 2
-unit/integration tests
-deterministic implementation verification
-        ↓
-Milestone 4
-agent evals
-orchestration and decision-behavior verification
-```
-
-A case should not be removed simply because implementation becomes inconvenient. If a case is intentionally deferred or rejected, the rationale must be documented.
+Maintain each of the 29 case IDs and explicit requirements, registered schema/semantic fixtures or non-file contract cases, and independent regressions. Capture timing/distance anomalies alongside GPS uncertainty for metric derivation. Removal or deferral of a behavioral requirement requires an explicit contract decision, not implementation convenience.

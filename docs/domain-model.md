@@ -1,16 +1,6 @@
-# Domain Model
+# Domain model
 
-This document is the current Milestone 0 domain contract for **Target Area Route Reconstruction**.
-
-It records evidence-backed domain semantics. It intentionally does not freeze JSON field names, storage layout, geometry-library APIs, quality thresholds, or runtime policy unless those details are required by the domain itself.
-
-## Status
-
-**Milestone:** 0 — Domain Contract (DONE)  
-**Contract status:** **FROZEN — v0.1 domain contract**  
-**Evidence basis:** EP-01, EP-02, EP-04, EP-05, EP-06, EP-07, and EP-08 are supported; EP-03 supports the required provenance boundary between normalized observations and cleaned/usable geometry, while exhaustive anomaly taxonomy is explicitly deferred.
-
-Milestone 0 exit criteria are satisfied. The EC-01 through EC-29 regression passed with zero FAIL and zero REVIEW cases, the final freeze review passed, and this document is the frozen v0.1 domain baseline for Milestone 1.
+The v0.1 spatial-core contract describes evidence-backed semantics. Representation, quality thresholds and runtime policies are governed separately; changes may not weaken these invariants.
 
 ## Core principles
 
@@ -125,7 +115,7 @@ A break means only that spatial observation continuity is unavailable. It does n
 
 Within one continuity part, adjacent observations may form canonical line geometry according to the accepted interpolation rule. Missing intermediate samples do not automatically create a break.
 
-If a sampling interval is judged too sparse or otherwise too uncertain to support interpolation, that uncertainty must be represented before spatial assessment by a continuity break or equivalent unresolved quality interval. The detection threshold belongs to the quality/implementation layer and is not frozen in Milestone 0.
+If a sampling interval is judged too sparse or otherwise too uncertain to support interpolation, that uncertainty must be represented before spatial assessment by a continuity break or equivalent unresolved quality interval. The detection threshold belongs to the quality/implementation layer, not the domain contract.
 
 ### Identity and continuity are separate
 
@@ -143,11 +133,9 @@ Therefore:
 - quality flags or cleaning decisions must not erase those observations;
 - any cleaned or usable geometry is derived evidence and must retain algorithm/version provenance.
 
-Milestone 0 freezes the provenance boundary, not a universal GPS-cleaning model. Quality-controlled/usable geometry is derived output and is not required to be embedded in the core CanonicalTrack schema. Milestone 1 may define quality annotations or derived-result contracts as needed, while Milestone 2 owns concrete cleaning/validation algorithms. Exhaustive GPS anomaly taxonomy does not block the v0.1 domain contract.
+The provenance boundary does not prescribe a universal GPS-cleaning model. Derived quality-controlled geometry is separate from core CanonicalTrack; exhaustive anomaly taxonomy is not required.
 
 ### Minimum spatial contract
-
-EP-01 is accepted.
 
 The minimum canonical observation required by the spatial core is:
 
@@ -284,7 +272,7 @@ It may be used for diagnostics or uncertainty analysis but cannot be used to:
 
 A continuity break affects a SpatialAssessment only when it is relevant to that TargetArea.
 
-Reliable constraints may prove that a gap cannot affect an area, but the specific reachability algorithm, telemetry fields, and thresholds are not frozen in Milestone 0.
+Reliable constraints may prove that a gap cannot affect an area, but the specific reachability algorithm, telemetry fields, and thresholds are not prescribed by the domain contract.
 
 ### Target-coverage completeness
 
@@ -297,7 +285,7 @@ The semantic values are:
 - `complete`
 - `incomplete`
 
-A representative schema field name is `coverage_completeness`; exact serialization is deferred to Milestone 1.
+The schema field is `coverage_completeness`.
 
 #### complete
 
@@ -338,7 +326,7 @@ At minimum the information must be traceable to:
 - why that uncertainty is relevant to the TargetArea;
 - the provenance of the evidence/algorithm that left it unresolved.
 
-This supporting uncertainty record is not a new core entity. Its exact Milestone 1 schema remains open.
+This supporting uncertainty record is not a core entity; its current representation is specified in the [core rules](core-rules.md).
 
 ### Provenance
 
@@ -558,50 +546,6 @@ Current evidence rejects the following shortcuts:
 
 ---
 
-## Accepted decisions and ADR mapping
+## Contract maintenance
 
-- ADR-0001 — CanonicalTrack continuity parts and no inferred geometry across gaps
-- ADR-0002 — Preserve source evidence and separate normalized observations from cleaned geometry
-- ADR-0003 — Versioned Polygon/MultiPolygon TargetArea contract
-- ADR-0004 — Four-state spatial relation with evidence-aware uncertainty
-- ADR-0005 — TargetSegment multiplicity, maximality, ordering, and lineage
-- ADR-0006 — Minimum spatial CanonicalTrack contract
-- ADR-0007 — SpatialAssessment target-coverage completeness
-- ADR-0008 — Cross-source Activity identity is explicit, never similarity-implied
-- ADR-0009 — Manual decisions are auditable overlays, not mutations of SpatialAssessment
-- ADR-0010 — Freeze the v0.1 domain contract
-
----
-
-## Freeze status
-
-Milestone 0 is complete.
-
-The final contract freeze review is recorded in [historical contract-freeze-review.md](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/contract-freeze-review.md); ADR-0010 freezes this v0.1 domain contract.
-
-Milestone 1 may define machine-readable schemas and fixtures, but representation choices must preserve the semantics in this document.
-
-### Intentionally deferred implementation details
-
-The following do not reopen the domain contract unless they require changing frozen semantics:
-
-- optional quality annotation / derived usable-geometry representation and anomaly thresholds;
-- continuity-break detection thresholds;
-- target-gap reachability algorithms;
-- exact TrackPosition field names and numeric serialization;
-- canonical spatial-reference identifier serialization and reprojection implementation;
-- CoverageUncertainty schema details;
-- cross-source reconciliation object/persistence model for future adapters;
-- ManualDecision persistence and multi-decision precedence policy for the runtime layer.
-
----
-
-## Change rule
-
-Once Milestone 0 is frozen, any later change that alters the semantics in this document requires:
-
-1. a new or superseding ADR;
-2. corresponding edge-case / fixture updates;
-3. a roadmap update when milestone scope or public contracts change.
-
-Implementation convenience alone is not sufficient reason to weaken an accepted domain invariant.
+[Core rules](core-rules.md) defines the consolidated invariants, including coverage uncertainty and canonical assembly. [Schema conventions](schema-conventions.md) defines current serialization. Changes to semantics require an explicit version/compatibility decision, updates to affected contract documentation and fixtures, and independently verified implementation behavior. Implementation convenience alone cannot justify weakening a domain invariant. Runtime concerns such as quality thresholds, local gap reachability, cross-source reconciliation, manual-decision precedence and persistence are separate from the six core entities.

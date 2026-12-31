@@ -1,8 +1,6 @@
 # Shared Schema Conventions
 
-**Milestone:** 1 — Schemas and Fixtures  
-**Status:** Accepted for v0.1 schema work  
-**Domain baseline:** frozen v0.1 contract in `docs/domain-model.md` and ADR-0010
+Domain semantics: [domain model](domain-model.md) and [core rules](core-rules.md).
 
 This document defines representation conventions shared by the six v0.1 spatial-core JSON Schemas.
 
@@ -20,7 +18,7 @@ Every schema document must declare:
 }
 ~~~
 
-Milestone 1 does not assign permanent remote `$id` URLs. Repository-relative filenames are the development-time schema identifiers, and cross-schema references use relative `$ref` paths such as:
+The schema family does not assign permanent remote `$id` URLs. Repository-relative filenames are the development-time schema identifiers, and cross-schema references use relative `$ref` paths such as:
 
 ~~~json
 {
@@ -104,11 +102,11 @@ The domain enum value `unknown` is a real SpatialAssessment relation state and i
 
 Schemas must not rely on the JSON Schema `default` keyword to mutate or fill input data.
 
-### Explicit pre-release uncertainty exception — ADR-0011
+### Open-ended uncertainty ranges
 
 In the unreleased v0.1.0 SpatialAssessment schema, `CoverageUncertainty.affected_track_range` alone uses a dedicated `coverageUncertaintyRange`, not shared `trackRange`. It requires `start` and `end`; exactly one may be null when the actual source gap has a missing positioned leading/trailing neighbor. Both-null remains invalid. These are source-evidence extents, not geometry or fabricated TrackPositions.
 
-ADR-0011 accepts this as a **documented pre-release v0.1.0 erratum**: previously valid bounded instances are unchanged, and the unreleased family now also represents leading/trailing uncertainty already permitted by the frozen domain. The serialized `schema_version` remains `0.1.0`. This exception does not widen nullability for any other range/position or authorize silent schema changes after v0.1.0 is first released.
+The serialized `schema_version` is `0.1.0`; bounded, leading and trailing uncertainty are valid exactly as specified. This exception does not widen nullability for any other range/position or permit silent future schema changes.
 
 ## 6. Identity and revision references
 
@@ -241,7 +239,7 @@ It cannot by itself prove every geometric invariant, such as:
 - correct TrackPosition bounds against a parent track;
 - exact TargetSegment regeneration from lineage.
 
-Those invariants must have deterministic semantic validators and fixtures in later Milestone 1/2 work.
+Those invariants require deterministic semantic validators and fixtures.
 
 Do not introduce custom JSON Schema keywords to simulate a GIS engine.
 
@@ -413,7 +411,7 @@ Concrete entity schemas should remain readable without following a deep referenc
 
 ## 21. Validation layers
 
-Milestone 1 distinguishes three validation layers.
+Validation distinguishes three layers.
 
 ### Layer A — JSON Schema validation
 
