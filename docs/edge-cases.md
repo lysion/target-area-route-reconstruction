@@ -1038,7 +1038,7 @@ PASS
 
 # Evidence plan mapping
 
-Edge cases are resolved through `docs/evidence-plan.md`, `docs/domain-model.md`, and the accepted ADRs. Statuses below reflect completed evidence and domain decisions.
+Edge cases are resolved through [historical evidence-plan.md](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/evidence-plan.md), `docs/domain-model.md`, and the accepted ADRs. Statuses below reflect completed evidence and domain decisions.
 
 | Edge case(s) | Evidence question | Evidence mode |
 |---|---|---|
@@ -1079,7 +1079,7 @@ The regression identified four wording/contract clarifications, all applied with
 
 Every DEFERRED case now has an explicit later-milestone boundary.
 
-See `docs/edge-case-regression.md` for the case-by-case audit.
+See [historical edge-case-regression.md](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/edge-case-regression.md) for the case-by-case audit.
 
 # Promotion path
 
