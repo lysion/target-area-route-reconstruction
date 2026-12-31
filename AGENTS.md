@@ -1,6 +1,6 @@
 # Working rules
 
-Read README.md, ROADMAP.md and [training screening rules](docs/training-screening-rules.md) first. The screening rules govern all private research outputs and supersede older trial thresholds. The project selects specialty training segments and route combinations from personal historical trail-running, road-running and hiking evidence, prioritizing routine training areas and nearby observed connections.
+Read README.md, ROADMAP.md and [training screening rules](docs/training-screening-rules.md) first. The screening rules govern all private research outputs and supersede older trial thresholds. The project selects specialty training segments and route combinations from personal historical trail-running, road-running and hiking evidence, prioritizing routinely used trails, roads and observed connections. Define research scope and all task-facing descriptions exclusively by observed tracks, connectivity, training purpose and practical accessibility; use place names only as location cues.
 
 ## Collaboration
 
