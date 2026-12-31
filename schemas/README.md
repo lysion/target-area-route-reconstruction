@@ -287,11 +287,11 @@ Current coverage artifacts:
 
 - `../tests/edge-case-coverage.json` — machine-readable 29/29 mapping;
 - `../tests/nonfile-contract-cases.json` — explicit lifecycle/runtime test contracts;
-- `../docs/milestone1-edge-case-coverage.md` — human-readable complete mapping;
-- `../docs/milestone1-linked-scenario-coverage.md` — linked spatial scenario details.
+- [historical milestone1-edge-case-coverage.md](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/milestone1-edge-case-coverage.md) — human-readable complete mapping;
+- [historical milestone1-linked-scenario-coverage.md](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/milestone1-linked-scenario-coverage.md) — linked spatial scenario details.
 
 Current registered set: 260 schema fixtures, 39 linked semantic scenarios (including 23 adversarial/control scenarios), 13 non-file contract cases, and 6 coverage-map negative cross-object registrations. Fifteen schema fixtures independently exercise common definitions, including exact lowercase 64-character SHA-256 digests. Six metric inputs retain the M1 optional-capability commitment.
 
 There are 56 local/linked semantic expectations and 12 raw files in two FIT/GPX equivalence groups. Entity fixture counts include shared-shaped scenario components and are not independent behavioral coverage counts. Conventional unit/integration and mutation tests run with `python -m unittest discover -s tests -p 'test_*.py'`.
 
-The previous PASS was invalidated by the adversarial audit. Current milestone status and final results are governed by [ROADMAP](../ROADMAP.md) and [the fresh re-exit review](../docs/milestone1-re-exit-review.md); historical counts remain in the original reviews.
+The previous PASS was invalidated by the adversarial audit. Current milestone status and final results are governed by [ROADMAP](../ROADMAP.md) and [the fresh re-exit review](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/milestone1-re-exit-review.md); historical counts remain in the original reviews.

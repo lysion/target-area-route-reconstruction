@@ -44,7 +44,7 @@ The six spatial-core entities are:
 - SpatialAssessment
 - TargetSegment
 
-The semantic contract recorded in `docs/domain-model.md`, ADR-0001 through ADR-0010, and `docs/contract-freeze-review.md` is the governing baseline for Milestone 1.
+The semantic contract recorded in `docs/domain-model.md`, ADR-0001 through ADR-0010, and [historical contract-freeze-review.md](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/contract-freeze-review.md) is the governing baseline for Milestone 1.
 
 Milestone 0 is DONE.
 

@@ -6,7 +6,7 @@
 
 **Checkpoint:** M2D contract unblock
 
-**Evidence:** `tests/test_m2d_contract.py`, `tests/m2d-contract/`; blocker record in `docs/milestone2d-target-segments.md`
+**Evidence:** `tests/test_m2d_contract.py`, `tests/m2d-contract/`; blocker record in [historical milestone2d-target-segments.md](https://github.com/lysion/target-area-route-reconstruction/blob/26f15cc2c494543c44c4d11ae4d92ba7e6f2f09a/docs/milestone2d-target-segments.md)
 
 ## Context
 
