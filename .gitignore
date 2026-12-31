@@ -4,3 +4,10 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+
+# Private activity evidence and generated local artifacts
+/private/
+/local-data/
+/outputs/
+/.env
+/.env.*
