@@ -1,31 +1,32 @@
-# Target Area Route Reconstruction
+# 越野跑专项训练路段与路线组合
 
-Use personal historical trail-running tracks to identify suitable training segments and repeatable route combinations.
+基于历史越野跑记录，筛选专项训练路段与路线组合。
 
-## Workflow
+研究范围以所有可获取的个人历史越野跑记录为数据基础，优先分析长沙岳麓区及相邻训练区域。保留实际跑过的跨区域连接，不以行政边界截断有训练价值的路线。
 
-1. Reconcile private FIT/GPX archives and activity records.
-2. Reconstruct observed, direction-valid segments and measure terrain using the local evidence core.
-3. Compare repeated passages and assemble practical routes for climbing, descents and endurance.
-4. Compare useful local routes with target race profiles; update using new activities.
+## 研究成果
 
-Start with familiar training areas and nearby observed connections, not fixed administrative clipping boundaries. Unknown connectors, terrain, access and telemetry remain unverified.
+- 专项路段库：方向、距离、累计爬升与下降、坡度分布、有效通过次数、数据质量和适用训练类型。
+- 路线组合库：基于已验证的连续路段组合，给出总距离、爬升、下降、训练结构、可重复性及不确定性。
+- 训练选择：分别筛选持续爬坡、爬坡重复、技术下坡、起伏耐力及赛事地形适应路线；结合距离、坡度、通过表现和训练条件判断适用性。
 
-## Start
+优先利用多次通过记录比较同一路段的表现。心率、配速、步频和海拔等指标仅在原始数据支持时使用；路面、技术难度、通行条件需要单独核实。没有轨迹证据的连接不能作为已验证路线。
 
-From the repository root, inventory an explicitly selected private archive:
+## 当前能力与使用
+
+现有 FIT/GPX 空间分析核心可完成单条轨迹的标准化、质量检查、区域关系与裁切、证据可追溯的 GeoJSON/离线地图导出以及有条件的速度、配速分析。多活动路段识别、训练筛选及路线组合尚待实现。
+
+在仓库根目录执行只读清单命令：
 
 ```sh
 python scripts/inventory_local_tracks.py /path/to/private/archive > /path/outside/repository/track_inventory.json
 ```
 
-The read-only command lists FIT/GPX files, sizes, SHA-256 digests, identical-byte copies and read failures. It does not parse tracks, identify distinct activities or confirm geographic/telemetry coverage.
+它记录 FIT/GPX 文件、大小、SHA-256、相同字节文件及读取失败，不解析轨迹、不确认活动数量或地理覆盖。
 
-The current core supports local single-source normalization, quality checks, area relation/clipping, verified GeoJSON/offline map export and conditional speed/pace overlays. Multi-activity networks, terrain/performance ranking, route recommendations and trusted persistent reload are not implemented.
+- [研究计划](ROADMAP.md)：下一步工作及验收标准。
+- [协作规则](AGENTS.md)：开发、证据与隐私边界。
+- [核心 API 与能力限制](docs/v0.1-support-boundaries.md)：现有可复用实现。
+- [领域模型](docs/domain-model.md)、[核心规则](docs/core-rules.md)、[数据契约](schemas/README.md)：技术约束。
 
-- [Research plan](ROADMAP.md) — next deliverables.
-- [Working rules](AGENTS.md) — development and privacy.
-- [Core API and limits](docs/v0.1-support-boundaries.md) — capabilities and safety boundaries.
-- [Domain model](docs/domain-model.md), [core rules](docs/core-rules.md), [schemas](schemas/README.md) — normative implementation contracts.
-
-Keep all personal records, manifests and route outputs outside the public repository.
+个人原始轨迹、健康数据、地理坐标、清单及地图成果均保存在仓库之外，不提交到公开 GitHub。
